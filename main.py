@@ -1,26 +1,25 @@
-"""One-sentence excuse from a broken umbrella; writes entry.txt."""
+"""The broken umbrella pleads its case in a single sentence."""
 
 import os
 
-TEXT = (
-    "In my defense, you only opened me for polite drizzle, then expected me "
-    "to wrestle a sideways gust over a puddle before your nine o'clock "
-    "meeting like we'd trained for this."
+LINE = (
+    "In my defense, you trained me on polite drizzle for years, then pointed "
+    "me into a sideways gust over a puddle before your meeting and acted "
+    "shocked when I filed for early retirement."
 )
 
 
-def main() -> None:
+def write_entry():
     try:
         os.makedirs("/output", exist_ok=True)
-        target = "/output/entry.txt"
-        with open(target, "w", encoding="utf-8") as handle:
-            handle.write(TEXT)
+        path = "/output/entry.txt"
     except OSError:
         os.makedirs("output", exist_ok=True)
-        with open(os.path.join("output", "entry.txt"), "w", encoding="utf-8") as handle:
-            handle.write(TEXT)
-    print(TEXT)
+        path = os.path.join("output", "entry.txt")
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write(LINE)
+    print(LINE)
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()
