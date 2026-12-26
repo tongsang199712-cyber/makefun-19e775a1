@@ -1,25 +1,26 @@
-"""The broken umbrella pleads its case in a single sentence."""
+"""Write the umbrella's one-sentence excuse to the entry file."""
 
-import os
+from pathlib import Path
 
 LINE = (
-    "In my defense, you trained me on polite drizzle for years, then pointed "
-    "me into a sideways gust over a puddle before your meeting and acted "
-    "shocked when I filed for early retirement."
+    "I survived a hundred drizzles because rain fell down; nobody "
+    "mentioned today's sideways gust, flooded crosswalk, and you using "
+    "me as a sail to reach your meeting."
 )
 
 
-def write_entry():
-    try:
-        os.makedirs("/output", exist_ok=True)
-        path = "/output/entry.txt"
-    except OSError:
-        os.makedirs("output", exist_ok=True)
-        path = os.path.join("output", "entry.txt")
-    with open(path, "w", encoding="utf-8") as handle:
-        handle.write(LINE)
-    print(LINE)
+def main():
+    assert 1 <= len(LINE) <= 200
+    assert LINE.endswith(".") and ". " not in LINE
+    for folder in (Path("/output"), Path("output")):
+        try:
+            folder.mkdir(parents=True, exist_ok=True)
+            (folder / "entry.txt").write_text(LINE, encoding="utf-8")
+            return
+        except OSError:
+            continue
+    raise OSError("could not write entry.txt")
 
 
 if __name__ == "__main__":
-    write_entry()
+    main()
